@@ -1,6 +1,7 @@
 # secrets — never commit
 .env
 .env.local
+.streamlit/secrets.toml
 
 # virtualenv
 .venv/

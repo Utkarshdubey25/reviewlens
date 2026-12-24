@@ -1,0 +1,16 @@
+# Streamlit config. Committed so the app looks the same on any machine.
+# Copy this file to .streamlit/secrets.toml for the LLM keys at stage 8 —
+# secrets.toml is gitignored, this file is not.
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#4C6EF5"
+base = "light"
+
+[server]
+# false = open a browser window on start. Set true for servers with no desktop
+# session (i.e. deployment).
+headless = false
+runOnSave = true
