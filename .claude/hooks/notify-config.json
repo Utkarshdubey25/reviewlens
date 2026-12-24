@@ -1,0 +1,13 @@
+{
+  "_comment": "Map a hook event to a sound: info | warn | error | question | default. Set to false to disable that event. Add any event here (e.g. PreToolUse) if you want more noise — beware, tool-level events fire constantly.",
+
+  "Stop": "info",
+  "Notification": "warn",
+  "SubagentStop": "info",
+
+  "PreToolUse": false,
+  "PostToolUse": false,
+  "PostToolUseFailure": false,
+  "SessionStart": false,
+  "SessionEnd": false
+}

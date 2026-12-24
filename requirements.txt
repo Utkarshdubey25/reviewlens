@@ -1,0 +1,46 @@
+# ReviewLens — full dependency list.
+#
+# Install everything at once:
+#     pip install -r requirements.txt
+#
+# Or install stage by stage, which is what the roadmap recommends:
+# stages 1-2 -> requirements-core.txt   (fast, ~100 MB)
+# stage 3+   -> pip install torch transformers datasets sentencepiece
+# stage 4+   -> pip install sentence-transformers
+# stage 5+   -> pip install bertopic
+# stage 6+   -> pip install rank-bm25
+# stage 8+   -> pip install openai
+# stage 9+   -> pip install streamlit
+# stage 10+  -> pip install mcp
+
+# --- stages 1-2: data and exploration ---
+pandas
+pyarrow
+numpy
+matplotlib
+scikit-learn
+huggingface_hub
+python-dotenv
+
+# --- stage 3: sentiment models ---
+datasets
+transformers[torch]
+sentencepiece
+
+# --- stage 4: aspect extraction ---
+sentence-transformers
+
+# --- stage 5: topics ---
+bertopic
+
+# --- stage 6: retrieval ---
+rank-bm25
+
+# --- stage 8: agent ---
+openai
+
+# --- stage 9: dashboard ---
+streamlit
+
+# --- stage 10 (optional): MCP tools ---
+mcp

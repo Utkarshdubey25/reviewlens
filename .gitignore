@@ -1,0 +1,26 @@
+# secrets — never commit
+.env
+.env.local
+
+# virtualenv
+.venv/
+venv/
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+
+# model checkpoints and raw downloads are regenerable
+data/distilbert/
+data/hf_cache/
+data/raw/
+*.tmp
+
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

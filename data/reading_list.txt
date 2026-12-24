@@ -1,0 +1,120 @@
+20,000 reviews, 50 products
+
+charts:
+  saved data/eda/ratings.png
+  saved data/eda/volume.png
+  saved data/eda/length.png
+  saved data/eda/drift.png
+  saved data/eda/products.png
+
+ratings:
+rating
+1     1870
+2      832
+3     1085
+4     2180
+5    14033
+
+monthly mean rating (last 12):
+date
+2022-01    4.014881
+2022-02    4.023346
+2022-03    4.051661
+2022-04    3.976923
+2022-05    4.089431
+2022-06    4.165939
+2022-07    4.145833
+2022-08    4.220280
+2022-09    4.097222
+2022-10    4.041451
+2022-11    4.093220
+2022-12    4.130990
+Freq: M
+
+======================================================================
+20 NEGATIVE REVIEWS — read every one
+======================================================================
+
+- It’s not the best since it does have some flaws, and mic quality is okay but is not good if it’s too far, and does not reduce background noises.
+
+- It's either tuner or guitar, but tuning this guitar is a mess.
+
+- This pedal was a real disappointment, though, what could I really expect for the money. No matter what setting I had it on, after the sound in the foreground dissolved, you still heard some of the sound repeating as if on a digital delay set to repeat indefinitely. I returned it.
+
+- the quality is so bad ... don't buy .... its not working also its broken ..... nothing is work .... just lost my money for nothing
+
+- When using it for calls, webinars my client could not hear me and naturally, I am not a quiet person.
+
+- Doesn’t register proper for double bass
+
+- This mic was perfect for what we wanted.  We do live shows 2 times a week  for ~40 minutes each.  This mic worked great for the first 2 months.  Now it has a habit of the receiver just cutting out.  It's done it 2 times.  Once, shame on you. Twice, shame on me.  We can't trust this any more and will be placing it in the rubbish bin.<br /><br />So sad, could have been great.<br /><br />DON'T BUY THIS IF YOU'RE LOOKING FOR RELIABILITY
+
+- Purchase this in august 2020.. barely use it and now having trouble connecting to Bluetooth on iPhone....
+
+- The audio for the music is terrible, and the volume for your voice doesn't go nearly loud enough...even at peak volume you have to sing so loud that the voice amplification becomes effectively pointless. I can't fathom all the positive reviews. This is a total piece of junk at any price point. Don't disappoint your kids with this. You have been warned.
+
+- I believe my product was defective
+
+- If you are buying this for someone who is under 10 years old and just wants to run around and sing - it would probably be an okay purchase. Otherwise, save your money. The concept is great, the microphone looks great and feels nice, but the execution is cheap. The microphone is BARELY AUDIBLE at the very highest setting, so you may as well just sing along to a music from your phone or computer, the effect would be identical.
+
+- It came dirty. I'm pretty sure this isn't a refurbished purchase , it should come brand new. I opened the box and itthe white cord has blond hair wrapped around it and some kind of nasty gunk on it. My excitement turned to a frown, quickly.
+
+- Too short for what I needed
+
+- This microphone is SO pretty, but that is where the complements stop.<br /><br />I would not call this a "microphone" I honestly talk naturally louder than this microphone projects which is extremely frustrating. Would not buy ever again and would return if the window hadn't closed.
+
+- I bought the 6ft version but when it arrived It was not 6ft
+
+- This product broke two months after I bought it; it was hardly used! The light would not turn off, and so it would have to stay on all the time and then loose its charge.
+
+- I was super hype to try this out, but all my friends said it sounded like I was talking through a water bottle, or better said the sound of someone talking with their head in a bucket for example. Idrk what to say honestly. Better off getting the blue yeti mics, those are actually reliable
+
+- I bought this product to record my speeches for my communications class. I was so happy that my audio was finally going to be well. However, I am so dissapointed because I am not sure if the product is defective, but I recorded a whole speech and it did not capture the audio. I am so upset this happened. I had tested it again and again and found out that it captures the audio sometimes very well, but at times placed in the same exact way and position, it does not capture the audio. Unfortunately
+
+- Tons of delay but when it decays, its an AUDIBLE loud fizz! The end of the signal sounds like its a distotion pedal. Unnacceptable. It will be replaced.
+
+- It’s cheap and basic, but please at least hang in there for half a year. Mine went dead after only 2 month.
+
+======================================================================
+20 POSITIVE REVIEWS — read every one
+======================================================================
+
+- My goddaughter loved this for Christmas! She said it was perfect! Came as described.
+
+- Looks nice and everything works on the microphone.
+
+- This product is great! My son loves it. It connected very easy to my iPhone and it worked very well. It’s worth every penny for fun entertainment! I definitely would buy it again. I have already recommended to many other people.
+
+- This switch works perfectly for what I needed it for. I'm not usurping it in a musical setting, I'm using it in my tattoo setup, as a switch to go between 2 different machines
+
+- Easy to use. Has all the basics included to get started.
+
+- I bought it for my 3rd grade kiddo and this music stand does its work. Sturdy enough to hold books and can control its height.
+
+- My daughter loves this recorder. It is great for a beginner to learn on, and I love that it was inexpensive in case she doesn’t use it for very long! But, we’ve had it for a couple of months and she still uses it most days! She loves the purple color. :)
+
+- I use this for teaching yoga in a dark studio. This is super great. I use it with my external charger ( no batteries needed!) or you can use 3 AAA batteries. Perfect, directional, light, attractive! 😁
+
+- It is in really good quality! My boyfriend loves it very much!
+
+- I really like these, but be careful, I dropped the last I bought. It broke the on/off switch. These seem to be better made.
+
+- EXACTLY WHAT I WANT AND WORTH IT
+
+- This is a great guitar hanger!  It was easy to install, looks great, and comes with everything you need.  It only took me about 10 minutes to install.
+
+- It is exactly what I needed and works as advertised.
+
+- Purchased for my brother and he said that it works great
+
+- As a Professional DJ & Producer, I can't express how important this tool is. From live streaming to recording, the Scarlett Solo has been rock solid. It delivers quality, performance, and consistency every time. For the price, you can't beat it!
+
+- These work well for electronic drum module to speaker.
+
+- Very accurate and easy to use. I only wish it were more durable. The bottom clip/pad broke off quite easily when it was bumped. It still works, but it doesn't clip on as easily as before. Even with that drawback, I would recommend this tuner, as it is at a reasonable price.
+
+- So, I wanted a good mic to use for singing in my YouTube videos and this mic worked great! It does catch a lot of small background noise, so I'd be careful with that. It doesn't take up too much space and it's pretty easy to set up. Love it! Recommend it!
+
+- Awesome little pedal to have on a pedalboard or on your work bench for setting up guitars. Easy to use and easy to read and for what I’ve used it for so far it is pretty accurate. Only thing is you might want to cover the LEDs at the top with some painters tape or something to dim the lights a bit…they are INCREDIBLY bright.
+
+- Great product and very reasonable.  Shipping was quick and product well packaged to avoid any damage.  Highly recommend if looking for this type of product.

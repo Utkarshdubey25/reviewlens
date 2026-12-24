@@ -1,0 +1,16 @@
+# ReviewLens — stages 1-2 only (data, EDA, sentiment baseline).
+# Fast to install (~100 MB). Add the rest as you reach each stage.
+#   stage 3: pip install datasets transformers[torch] sentencepiece
+#   stage 4: pip install sentence-transformers
+#   stage 5: pip install bertopic
+#   stage 6: pip install rank-bm25
+#   stage 8: pip install openai
+#   stage 9: pip install streamlit
+
+pandas
+pyarrow
+numpy
+matplotlib
+scikit-learn
+huggingface_hub
+python-dotenv
