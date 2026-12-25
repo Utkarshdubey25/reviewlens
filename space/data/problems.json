@@ -1,0 +1,42 @@
+[
+ {
+  "aspect": "sound",
+  "reviews": 3026,
+  "frequency": 0.1513,
+  "severity": 0.476,
+  "growth": 0.006,
+  "score": 0.07252
+ },
+ {
+  "aspect": "delivery",
+  "reviews": 716,
+  "frequency": 0.0358,
+  "severity": 0.592,
+  "growth": 0.238,
+  "score": 0.02626
+ },
+ {
+  "aspect": "durability",
+  "reviews": 1046,
+  "frequency": 0.0523,
+  "severity": 0.479,
+  "growth": 0.0,
+  "score": 0.02504
+ },
+ {
+  "aspect": "price",
+  "reviews": 888,
+  "frequency": 0.0444,
+  "severity": 0.389,
+  "growth": 0.103,
+  "score": 0.01904
+ },
+ {
+  "aspect": "ease of use",
+  "reviews": 119,
+  "frequency": 0.006,
+  "severity": 0.582,
+  "growth": 0.463,
+  "score": 0.00507
+ }
+]

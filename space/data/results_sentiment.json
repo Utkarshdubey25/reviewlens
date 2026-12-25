@@ -1,0 +1,26 @@
+[
+ {
+  "model": "llm",
+  "n": 500,
+  "macro_f1": 0.9458,
+  "negative_f1": 0.9111,
+  "positive_f1": 0.9805,
+  "accuracy": 0.968
+ },
+ {
+  "model": "distilbert",
+  "n": 500,
+  "macro_f1": 0.9223,
+  "negative_f1": 0.8696,
+  "positive_f1": 0.975,
+  "accuracy": 0.958
+ },
+ {
+  "model": "tfidf",
+  "n": 500,
+  "macro_f1": 0.8773,
+  "negative_f1": 0.8,
+  "positive_f1": 0.9546,
+  "accuracy": 0.926
+ }
+]

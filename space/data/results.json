@@ -1,0 +1,82 @@
+{
+ "note": "Every figure here is measured. Sources are named in the README.",
+ "sentiment": [
+  {
+   "model": "llm",
+   "n": 500,
+   "macro_f1": 0.9458,
+   "negative_f1": 0.9111,
+   "positive_f1": 0.9805,
+   "accuracy": 0.968
+  },
+  {
+   "model": "distilbert",
+   "n": 500,
+   "macro_f1": 0.9223,
+   "negative_f1": 0.8696,
+   "positive_f1": 0.975,
+   "accuracy": 0.958
+  },
+  {
+   "model": "tfidf",
+   "n": 500,
+   "macro_f1": 0.8773,
+   "negative_f1": 0.8,
+   "positive_f1": 0.9546,
+   "accuracy": 0.926
+  }
+ ],
+ "retrieval": [
+  {
+   "config": "BM25 only",
+   "precision_at_8": 0.5417,
+   "recall_at_8": 0.0372
+  },
+  {
+   "config": "Dense only (bge-small)",
+   "precision_at_8": 0.5958,
+   "recall_at_8": 0.0414
+  },
+  {
+   "config": "Hybrid (RRF)",
+   "precision_at_8": 0.6,
+   "recall_at_8": 0.0542
+  },
+  {
+   "config": "Hybrid + reranker",
+   "precision_at_8": 0.7208,
+   "recall_at_8": 0.0602
+  }
+ ],
+ "retrieval_caveat": "Test set is keyword-derived, which favours BM25. Treat as provisional.",
+ "verification": [
+  {
+   "claim": "The cable stopped working after a short time.",
+   "kind": "grounded",
+   "verdict": "contested",
+   "support": 3,
+   "counter": 3
+  },
+  {
+   "claim": "The microphone picks up background noise from the room.",
+   "kind": "grounded",
+   "verdict": "not enough evidence",
+   "support": 1,
+   "counter": 5
+  },
+  {
+   "claim": "The product includes a five-year manufacturer warranty.",
+   "kind": "fabricated",
+   "verdict": "not enough evidence",
+   "support": 0,
+   "counter": 5
+  },
+  {
+   "claim": "Most customers are satisfied with the sound quality.",
+   "kind": "aggregate",
+   "verdict": "not enough evidence",
+   "support": 0,
+   "counter": 11
+  }
+ ]
+}

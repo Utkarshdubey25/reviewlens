@@ -1,0 +1,37 @@
+[
+ {
+  "aspect": "sound",
+  "negative": 4246,
+  "neutral": 2632,
+  "positive": 9916,
+  "mentions": 16794
+ },
+ {
+  "aspect": "price",
+  "negative": 981,
+  "neutral": 1336,
+  "positive": 5289,
+  "mentions": 7606
+ },
+ {
+  "aspect": "durability",
+  "negative": 1179,
+  "neutral": 325,
+  "positive": 4397,
+  "mentions": 5901
+ },
+ {
+  "aspect": "ease of use",
+  "negative": 122,
+  "neutral": 7,
+  "positive": 5096,
+  "mentions": 5225
+ },
+ {
+  "aspect": "delivery",
+  "negative": 829,
+  "neutral": 801,
+  "positive": 2361,
+  "mentions": 3991
+ }
+]

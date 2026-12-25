@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReviewLens — measured results</title>
+<meta name="description" content="Customer intelligence over 20,000 Amazon reviews: aspect sentiment, problem discovery, hybrid retrieval, and LLM claims verified against the reviews they cite.">
+<style>
+  /* ---- tokens. Light is the default; dark is a selected set of steps,
+         applied under BOTH the OS media query and the explicit toggle. ---- */
+  :root {
+    color-scheme: light;
+    --surface-1: #ffffff;
+    --plane: #f9f9f9;
+    --text-1: #191919;
+    --text-2: #666666;
+    --grid: #e7e7e7;
+    --axis: #c2c2c2;
+    --border: rgba(11,11,11,0.10);
+    --wash: rgba(11,11,11,0.04);
+
+    --series-sound: #257de0;
+    --series-delivery: #f47230;
+    --series-durability: #00b894;
+    --series-price: #f2a600;
+    --series-ease: #ee7fac;
+    --on-yellow: #0b0b0b;
+    --on-fill: #ffffff;
+
+    --good: #0aac23;
+    --warning: #fbb315;
+    --critical: #dc3c3d;
+
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --surface-1: #191919;
+      --plane: #0b0b0b;
+      --text-1: #efefef;
+      --text-2: #9c9c9c;
+      --grid: #303030;
+      --axis: #474747;
+      --border: rgba(255,255,255,0.10);
+      --wash: rgba(255,255,255,0.05);
+      --series-sound: #338ced;
+      --series-delivery: #e76624;
+      --series-durability: #00a888;
+      --series-price: #d28e05;
+      --series-ease: #e24d8b;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface-1: #191919;
+    --plane: #0b0b0b;
+    --text-1: #efefef;
+    --text-2: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255,255,255,0.10);
+    --wash: rgba(255,255,255,0.05);
+    --series-sound: #338ced;
+    --series-delivery: #e76624;
+    --series-durability: #00a888;
+    --series-price: #d28e05;
+    --series-ease: #e24d8b;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 20px 64px;
+    background: var(--plane);
+    color: var(--text-1);
+    font: 15px/1.55 var(--sans);
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+
+  header { padding: 40px 0 24px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--text-2); margin: 0; max-width: 62ch; }
+  h2 { font-size: 19px; margin: 0 0 4px; }
+  .hint { color: var(--text-2); font-size: 13.5px; margin: 0 0 18px; max-width: 68ch; }
+
+  .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+  button.toggle {
+    font: inherit; color: var(--text-1); background: var(--surface-1);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 12px; cursor: pointer;
+  }
+  button.toggle:hover { background: var(--wash); }
+  button.toggle[aria-pressed="true"] { border-color: var(--text-2); }
+
+  section {
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 12px; padding: 22px; margin: 0 0 20px;
+  }
+
+  /* ---- stat tiles ---- */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--border);
+           border: 1px solid var(--border); border-radius: 12px; overflow: hidden; padding: 0; }
+  .tile { background: var(--surface-1); padding: 18px 20px; }
+  .tile .v { font-size: 27px; font-weight: 600; letter-spacing: -0.02em; }
+  .tile .k { color: var(--text-2); font-size: 13px; margin-top: 3px; }
+
+  /* ---- legend ---- */
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 4px 0 14px; padding: 0; list-style: none; }
+  .legend li { display: flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--text-1); }
+  .swatch { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+
+  figure { margin: 0; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .axis-label { fill: var(--text-2); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .direct-label { font-size: 11.5px; font-weight: 600; }
+  .gridline { stroke: var(--grid); stroke-width: 1; }
+  .baseline { stroke: var(--axis); stroke-width: 1; }
+  .crosshair { stroke: var(--axis); stroke-width: 1; stroke-dasharray: 3 3; }
+
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 20; opacity: 0;
+    background: var(--surface-1); color: var(--text-1);
+    border: 1px solid var(--border); border-radius: 9px;
+    padding: 9px 11px; font-size: 13px; box-shadow: 0 6px 22px rgba(0,0,0,0.14);
+    transition: opacity .08s; min-width: 150px;
+  }
+  .tooltip .tt-h { font-weight: 600; margin-bottom: 5px; }
+  .tooltip .tt-r { display: flex; align-items: center; gap: 7px; justify-content: space-between; }
+  .tooltip .tt-r .n { display: flex; align-items: center; gap: 7px; }
+  .tooltip .tt-val { font-variant-numeric: tabular-nums; color: var(--text-2); }
+
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--grid); }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { color: var(--text-2); font-weight: 500; }
+  tbody tr:hover { background: var(--wash); }
+  td.num, th.num { font-variant-numeric: tabular-nums; }
+
+  .verdict { display: inline-flex; align-items: center; gap: 6px; font-size: 12px;
+             font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); }
+  .verdict .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .v-supported .dot { background: var(--good); }
+  .v-contested .dot { background: var(--warning); }
+  .v-none .dot { background: var(--critical); }
+
+  article.claim { border-top: 1px solid var(--grid); padding: 14px 0; }
+  article.claim:first-of-type { border-top: none; padding-top: 4px; }
+  article.claim p { margin: 8px 0 0; }
+  .meta { color: var(--text-2); font-size: 13px; margin-top: 6px; }
+  .kind { color: var(--text-2); font-size: 12.5px; font-style: italic; }
+
+  details.evidence { border-top: 1px solid var(--grid); padding: 12px 0; }
+  details.evidence summary { cursor: pointer; font-weight: 500; }
+  details.evidence .rev { border-left: 3px solid var(--grid); padding: 2px 0 2px 12px; margin: 12px 0; }
+  details.evidence .rev .rh { color: var(--text-2); font-size: 12.5px; margin-bottom: 3px; }
+
+  .caveat { border-left: 3px solid var(--warning); padding: 2px 0 2px 14px; margin: 16px 0 0; color: var(--text-2); font-size: 13.5px; }
+  footer { color: var(--text-2); font-size: 13px; padding: 8px 4px 0; }
+  footer a { color: inherit; }
+  .tabs { display: flex; gap: 8px; margin: 0 0 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="topbar">
+    <div>
+      <h1>ReviewLens</h1>
+      <p class="sub">Customer intelligence over 20,000 Amazon Musical Instruments
+        reviews. Every number on this page was measured by the pipeline in the
+        source repository — none of it is illustrative. Where a figure is
+        provisional, it says so.</p>
+    </div>
+    <button class="toggle" id="theme" aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+
+<section class="tiles" id="tiles" aria-label="Dataset summary"></section>
+
+<section>
+  <h2>What to fix first</h2>
+  <p class="hint">Priority score = frequency × severity × (1 + growth). Multiplicative,
+    so a problem has to be at least somewhat common, somewhat severe and not
+    shrinking to rank highly. Colour follows the aspect, not the rank.</p>
+  <ul class="legend" id="problems-legend"></ul>
+  <figure id="problems-figure"></figure>
+  <div class="tabs"><button class="toggle" data-table="problems" aria-pressed="false">Show table</button></div>
+  <div id="problems-table" hidden></div>
+  <p class="caveat">Delivery ranks 2nd despite being 4th by volume — severity (0.592)
+    and growth (0.238) lift it. A volume-only ranking, which is what most dashboards
+    show, would have buried it.</p>
+</section>
+
+<section>
+  <h2>Complaint share over time</h2>
+  <p class="hint">Share of all reviews in that month mentioning each aspect. A share,
+    not a count — review volume varies seasonally, so a raw count would confuse
+    “more complaints” with “more reviews”. Markers show statistically detected spikes.</p>
+  <ul class="legend" id="trend-legend"></ul>
+  <figure id="trend-figure"></figure>
+  <div class="tabs"><button class="toggle" data-table="trend" aria-pressed="false">Show table</button></div>
+  <div id="trend-table" hidden></div>
+  <p class="caveat">Two spikes detected, both <code>sound</code> — 2021-05 (z=4.16) and
+    2019-07 (z=3.35). A z-score against the previous six months, with a minimum
+    review count so a 1→3 jump cannot alert.</p>
+</section>
+
+<section>
+  <h2>Claims and their verdicts</h2>
+  <p class="hint">The agent's claims are checked against the reviews they cite. A
+    nested-language-inference model tests whether each cited review entails the
+    claim; a claim needs at least 3 supporting reviews and more support than
+    counter-evidence, or it is reported as unsupported.</p>
+  <div id="claims"></div>
+  <p class="caveat">Two of these deliberately fail: a fabricated warranty and an
+    aggregate claim. Both return zero support rather than invented support, which
+    is the behaviour the whole project exists to produce.</p>
+</section>
+
+<section>
+  <h2>Evidence</h2>
+  <p class="hint">Real reviews behind each aspect, so the categories can be checked
+    against what customers actually wrote.</p>
+  <div id="evidence"></div>
+</section>
+
+<section>
+  <h2>Retrieval and verification</h2>
+  <p class="hint">Retrieval precision@8 across four configurations, on the project's
+    36-question set.</p>
+  <div id="retrieval"></div>
+  <p class="caveat" id="retrieval-caveat"></p>
+</section>
+
+<footer>
+  <p>Built from <a href="https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023">Amazon Reviews 2023</a>
+     (Musical Instruments, 2019–2022). This page is static: it shows results the
+     pipeline produced offline, and runs no model. The full pipeline, the
+     evaluation design and the failure analysis are in the source repository.</p>
+</footer>
+
+</div>
+
+<div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+
+<script>
+const ASPECTS = [
+  { key: "sound",       label: "sound",       css: "--series-sound" },
+  { key: "delivery",    label: "delivery",    css: "--series-delivery" },
+  { key: "durability",  label: "durability",  css: "--series-durability" },
+  { key: "price",       label: "price",       css: "--series-price" },
+  { key: "ease of use", label: "ease of use", css: "--series-ease" },
+];
+const COLOURS = {};
+function readColours() {
+  const cs = getComputedStyle(document.documentElement);
+  for (const a of ASPECTS) COLOURS[a.key] = cs.getPropertyValue(a.css).trim();
+}
+const el = (tag, cls) => { const n = document.createElement(tag); if (cls) n.className = cls; return n; };
+const pct = v => (v * 100).toFixed(1) + "%";
+const svgNS = "http://www.w3.org/2000/svg";
+function s(tag, attrs = {}) {
+  const n = document.createElementNS(svgNS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+}
+const tip = document.getElementById("tooltip");
+function showTip(html, x, y) {
+  tip.innerHTML = html;
+  tip.style.opacity = "1";
+  const r = tip.getBoundingClientRect();
+  tip.style.left = Math.min(x + 16, innerWidth - r.width - 12) + "px";
+  tip.style.top  = Math.max(8, y - r.height - 12) + "px";
+}
+const hideTip = () => { tip.style.opacity = "0"; };
+
+/* ---------- theme ---------- */
+const themeBtn = document.getElementById("theme");
+function applyTheme(dark) {
+  if (dark) document.documentElement.setAttribute("data-theme", "dark");
+  else document.documentElement.removeAttribute("data-theme");
+  themeBtn.setAttribute("aria-pressed", String(dark));
+  themeBtn.textContent = dark ? "Light mode" : "Dark mode";
+  readColours();
+  renderAll();
+}
+themeBtn.addEventListener("click", () =>
+  applyTheme(document.documentElement.getAttribute("data-theme") !== "dark"));
+
+/* ---------- table toggles ---------- */
+for (const btn of document.querySelectorAll("[data-table]")) {
+  btn.addEventListener("click", () => {
+    const target = document.getElementById(btn.dataset.table + "-table");
+    const showing = !target.hidden;
+    target.hidden = showing;
+    btn.setAttribute("aria-pressed", String(!showing));
+    btn.textContent = showing ? "Show table" : "Hide table";
+  });
+}
+
+/* ---------- tiles ---------- */
+function renderTiles(d) {
+  const box = document.getElementById("tiles");
+  box.innerHTML = "";
+  const items = [
+    [d.reviews.toLocaleString(), "reviews"],
+    [d.products, "products"],
+    [d.mean_rating.toFixed(2), "mean rating"],
+    [(d.five_star_share * 100).toFixed(0) + "%", "are 5-star"],
+    [d.critical.toLocaleString(), "critical (1–2★)"],
+    [d.start.slice(0, 4) + "–" + d.end.slice(0, 4), "period"],
+  ];
+  for (const [v, k] of items) {
+    const t = el("div", "tile");
+    const vv = el("div", "v"); vv.textContent = v;
+    const kk = el("div", "k"); kk.textContent = k;
+    t.append(vv, kk); box.append(t);
+  }
+}
+
+/* ---------- problems: ranked horizontal bars ---------- */
+let PROBLEMS = [];
+function renderProblems() {
+  const host = document.getElementById("problems-figure");
+  host.innerHTML = "";
+  if (!PROBLEMS.length) return;
+
+  const W = 720, rowH = 46, padL = 104, padR = 92, padT = 6, padB = 6;
+  const H = padT + padB + PROBLEMS.length * rowH;
+  const max = Math.max(...PROBLEMS.map(p => p.score));
+  const plotW = W - padL - padR;
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img",
+    "aria-label": "Ranked problem priority scores" });
+
+  PROBLEMS.forEach((p, i) => {
+    const y = padT + i * rowH;
+    const barH = rowH - 2 * 8 - 2;            // 2px surface gap between rows
+    const w = Math.max(3, (p.score / max) * plotW);
+    const c = COLOURS[p.aspect];
+
+    const name = s("text", { x: padL - 12, y: y + barH / 2 + 4, "text-anchor": "end",
+                             class: "axis-label", fill: "var(--text-1)" });
+    name.textContent = p.aspect;
+    svg.append(name);
+
+    // rounded data-end only, anchored to the baseline at x = padL
+    const r = 4, path = `M${padL},${y} H${padL + w - r} a${r},${r} 0 0 1 ${r},${r} `
+      + `V${y + barH - r} a${r},${r} 0 0 1 ${-r},${r} H${padL} Z`;
+    const bar = s("path", { d: path, fill: c });
+    svg.append(bar);
+
+    const val = s("text", { x: padL + w + 10, y: y + barH / 2 + 4, class: "axis-label",
+                            fill: "var(--text-2)" });
+    val.textContent = p.score.toFixed(4);
+    svg.append(val);
+
+    const hit = s("rect", { x: padL, y, width: plotW, height: rowH, fill: "transparent",
+                            style: "cursor:pointer" });
+    hit.addEventListener("mousemove", e => showTip(
+      `<div class="tt-h">${p.aspect}</div>
+       <div class="tt-r"><span class="n">score</span><span class="tt-val">${p.score.toFixed(5)}</span></div>
+       <div class="tt-r"><span class="n">reviews</span><span class="tt-val">${p.reviews.toLocaleString()}</span></div>
+       <div class="tt-r"><span class="n">frequency</span><span class="tt-val">${p.frequency}</span></div>
+       <div class="tt-r"><span class="n">severity</span><span class="tt-val">${p.severity}</span></div>
+       <div class="tt-r"><span class="n">growth</span><span class="tt-val">${p.growth}</span></div>`,
+      e.clientX, e.clientY));
+    hit.addEventListener("mouseleave", hideTip);
+    svg.append(hit);
+  });
+  host.append(svg);
+}
+
+function renderProblemsTable() {
+  const host = document.getElementById("problems-table");
+  host.innerHTML = "";
+  const t = el("table");
+  t.innerHTML = `<thead><tr><th>aspect</th><th class="num">reviews</th>
+    <th class="num">frequency</th><th class="num">severity</th>
+    <th class="num">growth</th><th class="num">score</th></tr></thead><tbody></tbody>`;
+  const tb = t.querySelector("tbody");
+  for (const p of PROBLEMS) {
+    const tr = el("tr");
+    tr.innerHTML = `<td>${p.aspect}</td><td class="num">${p.reviews.toLocaleString()}</td>
+      <td class="num">${p.frequency}</td><td class="num">${p.severity}</td>
+      <td class="num">${p.growth}</td><td class="num">${p.score.toFixed(5)}</td>`;
+    tb.append(tr);
+  }
+  host.append(t);
+}
+
+/* ---------- trend: monthly share lines ---------- */
+let MONTHLY = null;
+function renderTrend() {
+  const host = document.getElementById("trend-figure");
+  host.innerHTML = "";
+  if (!MONTHLY) return;
+
+  const W = 900, H = 340, padL = 46, padR = 96, padT = 14, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const months = MONTHLY.months, series = MONTHLY.series;
+  const keys = ASPECTS.map(a => a.key).filter(k => series[k]);
+  const all = keys.flatMap(k => series[k]);
+  const yMax = Math.ceil(Math.max(...all) * 100 / 5) * 5 / 100;   // round up to 5%
+  const X = i => padL + (months.length === 1 ? plotW / 2 : (i / (months.length - 1)) * plotW);
+  const Y = v => padT + plotH - (v / yMax) * plotH;
+
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img",
+    "aria-label": "Monthly share of reviews mentioning each aspect" });
+
+  for (let g = 0; g <= yMax + 1e-9; g += yMax / 4) {
+    svg.append(s("line", { x1: padL, x2: padL + plotW, y1: Y(g), y2: Y(g), class: "gridline" }));
+    const lab = s("text", { x: padL - 8, y: Y(g) + 4, "text-anchor": "end", class: "axis-label" });
+    lab.textContent = (g * 100).toFixed(0) + "%";
+    svg.append(lab);
+  }
+  svg.append(s("line", { x1: padL, x2: padL + plotW, y1: Y(0), y2: Y(0), class: "baseline" }));
+
+  const tickEvery = Math.ceil(months.length / 8);
+  months.forEach((m, i) => {
+    if (i % tickEvery) return;
+    const t = s("text", { x: X(i), y: H - 12, "text-anchor": "middle", class: "axis-label" });
+    t.textContent = m.slice(2, 7);
+    svg.append(t);
+  });
+
+  const crosshair = s("line", { class: "crosshair", y1: padT, y2: padT + plotH, opacity: 0 });
+  svg.append(crosshair);
+
+  const ends = [];
+  for (const k of keys) {
+    const d = series[k].map((v, i) => `${i ? "L" : "M"}${X(i)},${Y(v)}`).join(" ");
+    svg.append(s("path", { d, fill: "none", stroke: COLOURS[k], "stroke-width": 2,
+                           "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    const last = series[k].length - 1;
+    const yEnd = Y(series[k][last]);
+    svg.append(s("circle", { cx: X(last), cy: yEnd, r: 4.5, fill: COLOURS[k],
+                             stroke: "var(--surface-1)", "stroke-width": 2 }));
+    ends.push({ k, x: X(last), y: yEnd, y0: yEnd });
+  }
+
+  /* Direct labels, with collision avoidance.
+     Measured on this data: delivery/price end 3.7px apart and price/durability
+     7.5px apart, against ~14px-tall text — so naive placement overlaps. Sort the
+     labels by y, push each down to keep a minimum gap, then lift the whole stack
+     if it would run past the plot, and draw a leader line wherever a label had
+     to move so it stays attached to its series. */
+  const MIN_GAP = 14;
+  const labels = ends.slice().sort((a, b) => a.y - b.y);
+  for (let i = 1; i < labels.length; i++) {
+    if (labels[i].y - labels[i - 1].y < MIN_GAP) {
+      labels[i].y = labels[i - 1].y + MIN_GAP;
+    }
+  }
+  const bottom = padT + plotH;
+  const over = labels[labels.length - 1].y - bottom;
+  if (over > 0) for (const l of labels) l.y -= over;
+
+  for (const l of labels) {
+    if (Math.abs(l.y - l.y0) > 3) {
+      svg.append(s("path", { d: `M${l.x + 5},${l.y0} L${l.x + 10},${l.y}`,
+                             fill: "none", stroke: COLOURS[l.k],
+                             "stroke-width": 1, opacity: 0.55 }));
+    }
+    const lab = s("text", { x: l.x + 12, y: l.y + 4, class: "direct-label",
+                            fill: COLOURS[l.k] });
+    lab.textContent = l.k;
+    svg.append(lab);
+  }
+
+  for (const sp of (MONTHLY.spikes || [])) {
+    const i = months.indexOf(sp.month);
+    if (i < 0) continue;
+    const v = series[sp.aspect] ? series[sp.aspect][i] : null;
+    if (v == null) continue;
+    const ring = s("circle", { cx: X(i), cy: Y(v), r: 7, fill: "none",
+                               stroke: COLOURS[sp.aspect], "stroke-width": 2,
+                               "stroke-dasharray": "2 2" });
+    const core = s("circle", { cx: X(i), cy: Y(v), r: 4, fill: COLOURS[sp.aspect],
+                               stroke: "var(--surface-1)", "stroke-width": 1.5 });
+    svg.append(ring, core);
+  }
+
+  const hit = s("rect", { x: padL, y: padT, width: plotW, height: plotH, fill: "transparent" });
+  hit.addEventListener("mousemove", e => {
+    const box = svg.getBoundingClientRect();
+    const rel = ((e.clientX - box.left) / box.width) * W;
+    let i = Math.round(((rel - padL) / plotW) * (months.length - 1));
+    i = Math.max(0, Math.min(months.length - 1, i));
+    crosshair.setAttribute("x1", X(i)); crosshair.setAttribute("x2", X(i));
+    crosshair.setAttribute("opacity", 1);
+    const rows = keys.map(k => `<div class="tt-r"><span class="n">
+        <span class="swatch" style="background:${COLOURS[k]}"></span>${k}</span>
+        <span class="tt-val">${pct(series[k][i])}</span></div>`).join("");
+    showTip(`<div class="tt-h">${months[i]}</div>${rows}`, e.clientX, e.clientY);
+  });
+  hit.addEventListener("mouseleave", () => { crosshair.setAttribute("opacity", 0); hideTip(); });
+  svg.append(hit);
+  host.append(svg);
+}
+
+function renderTrendTable() {
+  const host = document.getElementById("trend-table");
+  host.innerHTML = "";
+  if (!MONTHLY) return;
+  const keys = ASPECTS.map(a => a.key).filter(k => MONTHLY.series[k]);
+  const t = el("table");
+  t.innerHTML = `<thead><tr><th>month</th>${keys.map(k =>
+    `<th class="num">${k}</th>`).join("")}</tr></thead><tbody></tbody>`;
+  const tb = t.querySelector("tbody");
+  MONTHLY.months.forEach((m, i) => {
+    const spike = (MONTHLY.spikes || []).find(s2 => s2.month === m);
+    const tr = el("tr");
+    tr.innerHTML = `<td>${m}${spike ? " ⚑" : ""}</td>${keys.map(k =>
+      `<td class="num">${pct(MONTHLY.series[k][i])}</td>`).join("")}`;
+    tb.append(tr);
+  });
+  host.append(t);
+}
+
+function renderLegends() {
+  for (const [id, note] of [["problems-legend", ""], ["trend-legend", ""]]) {
+    const ul = document.getElementById(id);
+    ul.innerHTML = "";
+    for (const a of ASPECTS) {
+      const li = el("li");
+      li.innerHTML = `<span class="swatch" style="background:${COLOURS[a.key]}"></span>${a.label}`;
+      ul.append(li);
+    }
+  }
+}
+
+/* ---------- claims ---------- */
+function renderClaims(rows) {
+  const host = document.getElementById("claims");
+  host.innerHTML = "";
+  for (const r of rows) {
+    const cls = r.verdict === "supported" ? "v-supported"
+      : r.verdict === "contested" ? "v-contested" : "v-none";
+    const art = el("article", "claim");
+    art.innerHTML =
+      `<span class="verdict ${cls}"><span class="dot"></span>${r.verdict.toUpperCase()}</span>
+       <p>${r.claim}</p>
+       <div class="meta">${r.support} supporting · ${r.counter} counter-evidence
+         · <span class="kind">${r.kind}</span></div>`;
+    host.append(art);
+  }
+}
+
+/* ---------- evidence ---------- */
+function renderEvidence(samples) {
+  const host = document.getElementById("evidence");
+  host.innerHTML = "";
+  for (const a of ASPECTS) {
+    const rows = samples[a.key];
+    if (!rows || !rows.length) continue;
+    const d = el("details", "evidence");
+    const sum = document.createElement("summary");
+    sum.innerHTML = `<span class="swatch" style="display:inline-block;background:${COLOURS[a.key]};vertical-align:middle;margin-right:7px"></span>${a.label} — ${rows.length} critical reviews`;
+    d.append(sum);
+    for (const r of rows) {
+      const div = el("div", "rev");
+      div.innerHTML = `<div class="rh">[${r.review_id}] · ${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)} · ${r.date}</div>${r.text}`;
+      d.append(div);
+    }
+    host.append(d);
+  }
+}
+
+/* ---------- retrieval ---------- */
+function renderRetrieval(rows, caveat) {
+  const host = document.getElementById("retrieval");
+  host.innerHTML = "";
+  const t = el("table");
+  t.innerHTML = `<thead><tr><th>configuration</th><th class="num">precision@8</th>
+    <th class="num">recall@8</th></tr></thead><tbody></tbody>`;
+  const tb = t.querySelector("tbody");
+  const best = Math.max(...rows.map(r => r.precision_at_8));
+  for (const r of rows) {
+    const tr = el("tr");
+    tr.innerHTML = `<td>${r.config}${r.precision_at_8 === best ? " ← best" : ""}</td>
+      <td class="num">${r.precision_at_8.toFixed(4)}</td>
+      <td class="num">${r.recall_at_8.toFixed(4)}</td>`;
+    tb.append(tr);
+  }
+  host.append(t);
+  document.getElementById("retrieval-caveat").textContent = caveat;
+}
+
+/* ---------- boot ---------- */
+const data = {};
+function renderAll() {
+  if (data.problems) { renderProblems(); }
+  if (data.monthly) { renderTrend(); renderTrendTable(); }
+  if (data.samples) renderEvidence(data.samples);
+  renderLegends();
+}
+async function boot() {
+  const names = ["dataset", "problems", "monthly", "samples", "results"];
+  try {
+    const got = await Promise.all(names.map(n => fetch(`data/${n}.json`).then(r => {
+      if (!r.ok) throw new Error(`${n}.json → ${r.status}`);
+      return r.json();
+    })));
+    names.forEach((n, i) => data[n] = got[i]);
+  } catch (e) {
+    document.querySelector("main, .wrap").insertAdjacentHTML("afterbegin",
+      `<section><h2>Could not load data</h2><p class="hint">${e.message}.
+       The page reads JSON from <code>./data/</code>; serve it over HTTP rather
+       than opening the file directly.</p></section>`);
+    return;
+  }
+  readColours();
+  renderTiles(data.dataset);
+  PROBLEMS = data.problems;
+  MONTHLY = data.monthly;
+  renderProblemsTable();
+  renderClaims(data.results.verification);
+  renderRetrieval(data.results.retrieval, data.results.retrieval_caveat);
+  renderAll();
+}
+boot();
+</script>
+</body>
+</html>

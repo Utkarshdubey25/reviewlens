@@ -1,0 +1,22 @@
+[
+ {
+  "aspect": "delivery",
+  "coefficient": 2.2724
+ },
+ {
+  "aspect": "sound",
+  "coefficient": 2.0226
+ },
+ {
+  "aspect": "ease of use",
+  "coefficient": 2.0216
+ },
+ {
+  "aspect": "durability",
+  "coefficient": 1.9386
+ },
+ {
+  "aspect": "price",
+  "coefficient": 1.0982
+ }
+]

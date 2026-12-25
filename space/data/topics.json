@@ -1,0 +1,296 @@
+[
+ {
+  "Topic": -1,
+  "Count": 2701,
+  "Name": "-1_the_it_to_and",
+  "Representation": "['the', 'it', 'to', 'and', 'is', 'of', 'for', 'that', 'but', 'my']",
+  "Representative_Docs": "['I decided to get a microphone to help with some static in the background so I got this one to try and there was even more static when I used it.', 'The only issue I have with the mic is that the speaker volume is low.', 'The only downside is that it\u2019s not very loud at all and you have to basically put your mouth on the mic to even hear your voice.']"
+ },
+ {
+  "Topic": 0,
+  "Count": 470,
+  "Name": "0_tune_tuner_strings_string",
+  "Representation": "['tune', 'tuner', 'strings', 'string', 'tuning', 'guitar', 'to', 'the', 'of', 'tuned']",
+  "Representative_Docs": "[\"- The strings are a bit rough and go out of tune fast the first few times you'll play it, but I noticed that after a couple of hours of strumming the strings stopped going out of tune.\", 'It was slow to respond to a string and when the tuning was made the string was out of tune.', 'Perhaps the most frustrating part is tuning the guitar, and then having to turn the tuner back on 1-2 minutes later only to have the tuner adjust to a new pitch and register 4 or 5 strings significantly out of tune.']"
+ },
+ {
+  "Topic": 1,
+  "Count": 307,
+  "Name": "1_sound_quality_is_good",
+  "Representation": "['sound', 'quality', 'is', 'good', 'the', 'sounds', 'and', 'but', 'not', 'very']",
+  "Representative_Docs": "['Sound quality is not good', 'The sound is not good quality', 'The sound quality is not good.']"
+ },
+ {
+  "Topic": 2,
+  "Count": 299,
+  "Name": "2_price_more_expensive_worth",
+  "Representation": "['price', 'more', 'expensive', 'worth', 'quality', 'you', 'for', 'pay', 'better', 'cheap']",
+  "Representative_Docs": "[\"A little more expensive but it's worth it.\", 'not worth it just buy a more expensive one!', 'The price seems low for what you get, worth more that the price.']"
+ },
+ {
+  "Topic": 3,
+  "Count": 287,
+  "Name": "3_mic_microphone_work_my",
+  "Representation": "['mic', 'microphone', 'work', 'my', 'laptop', 'working', 'the', 'with', 'to', 'and']",
+  "Representative_Docs": "['I had an issue with my mic where it stopped working after a couple months of use.', \"This microphone doesn't work.\", \"The mic didn't work.\"]"
+ },
+ {
+  "Topic": 4,
+  "Count": 243,
+  "Name": "4_mic_microphone_this_quality",
+  "Representation": "['mic', 'microphone', 'this', 'quality', 'is', 'but', 'better', 'was', 'for', 'the']",
+  "Representative_Docs": "['This is a cheap mic.', 'Was not a good microphone.', \"The sound quality of this mic isn't good.\"]"
+ },
+ {
+  "Topic": 5,
+  "Count": 243,
+  "Name": "5_volume_loud_louder_wish",
+  "Representation": "['volume', 'loud', 'louder', 'wish', 'not', 'it', 'is', 'be', 'speaker', 'bit']",
+  "Representative_Docs": "['I wish the volume speaker was louder.', 'Volume is not loud at all.', 'The volume is not very loud.']"
+ },
+ {
+  "Topic": 6,
+  "Count": 220,
+  "Name": "6_guitar_this_instrument_for",
+  "Representation": "['guitar', 'this', 'instrument', 'for', 'my', 'the', 'it', 'and', 'but', 'is']",
+  "Representative_Docs": "['The guitar is nice but the first picture has a piece that came from inside the guitar.', 'This guitar is made of nylon strings and will not sound like a true guitar.', 'Very disappointed with the quality of this guitar.']"
+ },
+ {
+  "Topic": 7,
+  "Count": 219,
+  "Name": "7_return_back_refund_to",
+  "Representation": "['return', 'back', 'refund', 'to', 'it', 'company', 'sending', 'amazon', 'returning', 'will']",
+  "Representative_Docs": "['If i could return this product I would.', 'I will need to return it for a refund.', 'Will return for refund.']"
+ },
+ {
+  "Topic": 8,
+  "Count": 160,
+  "Name": "8_headphones_these_headset_ohm",
+  "Representation": "['headphones', 'these', 'headset', 'ohm', 'them', 'they', 'speakers', 'of', 'are', 'for']",
+  "Representative_Docs": "['The 250 Ohm phones were decent, but the volume was too low, so if you use 250+ Ohm headphones, make sure you get a headphone amp.', 'These headphones are fair at best, I\u2019d give it a C+ at best when it comes to music, I\u2019m an audiophile and thought I\u2019d try these for my phone and receiver and they just can\u2019t handle either of them.', 'These were my first pair of audiophile headphones and I still sometimes pull these out and use them despite me owning multiple pairs of headphones that cost three times more expensive.']"
+ },
+ {
+  "Topic": 9,
+  "Count": 138,
+  "Name": "9_stand_mic_arm_the",
+  "Representation": "['stand', 'mic', 'arm', 'the', 'microphone', 'hold', 'boom', 'to', 'and', 'mount']",
+  "Representative_Docs": "['Its a boom arm gets my mic off my desk does the job.', 'The only thing that is good about this, is the mic stand and accessories that come with it.', 'If you put a heavy mic on it, it probably wont stand up to the weight.']"
+ },
+ {
+  "Topic": 10,
+  "Count": 123,
+  "Name": "10_working_stopped_worked_work",
+  "Representation": "['working', 'stopped', 'worked', 'work', 'after', 'it', 'months', 'product', 'month', 'great']",
+  "Representative_Docs": "['The one that I got worked for a day and then stopped working.', 'Stopped working after a few months.', 'It stopped working after 2 months of use.']"
+ },
+ {
+  "Topic": 11,
+  "Count": 118,
+  "Name": "11_noise_background_picks_up",
+  "Representation": "['noise', 'background', 'picks', 'up', 'it', 'cancellation', 'is', 'of', 'there', 'pick']",
+  "Representative_Docs": "['This product picks up A LOT of background noise.', 'It has a background noise', 'It picks up background noise.']"
+ },
+ {
+  "Topic": 12,
+  "Count": 113,
+  "Name": "12_stand_stands_the_of",
+  "Representation": "['stand', 'stands', 'the', 'of', 'plastic', 'was', 'and', 'with', 'metal', 'this']",
+  "Representative_Docs": "['A version I was looking for had a metal stand head (where you lay your music) and it was sold out, but I saw this one and thought it was the same not realizing the main stand piece was plastic.', 'This is a cheap stand and did not last long.', 'This stand is made from plastic.']"
+ },
+ {
+  "Topic": 13,
+  "Count": 104,
+  "Name": "13_battery_batteries_life_light",
+  "Representation": "['battery', 'batteries', 'life', 'light', 'charge', 'last', 'hours', 'long', 'charged', 'the']",
+  "Representative_Docs": "['Long battery life but after 3 months they just stopped working.', 'The battery on the receiver does not last longer than about 2 hours.', 'The only downside is that the battery life on the transmitter lasts half as long as the battery life on the receiver.']"
+ },
+ {
+  "Topic": 14,
+  "Count": 100,
+  "Name": "14_durability_last_long_longevity",
+  "Representation": "['durability', 'last', 'long', 'longevity', 'lasted', 'durable', 'months', 'they', 'cant', 'will']",
+  "Representative_Docs": "[\"but it didn't last long.\", \"I've only had it a week, though, so I can't speak for long term durability.\", \"I've only had them for a few weeks, so I can't comment on the longevity or durability, but I have had no issues so far.\"]"
+ },
+ {
+  "Topic": 15,
+  "Count": 100,
+  "Name": "15_plastic_sturdy_flimsy_metal",
+  "Representation": "['plastic', 'sturdy', 'flimsy', 'metal', 'cheap', 'made', 'cheaply', 'its', 'it', 'but']",
+  "Representative_Docs": "['It is flimsy and not well-built or sturdy.', 'The plastic top is a bit flimsy and the hard plastic can break', 'It looks like sturdy but not made of metal.']"
+ },
+ {
+  "Topic": 16,
+  "Count": 93,
+  "Name": "16_pedal_pedals_reverb_power",
+  "Representation": "['pedal', 'pedals', 'reverb', 'power', 'as', 'have', 'the', 'to', 'this', 'you']",
+  "Representative_Docs": "['After less than a month of use, pedal won\u2019t work unless the power cable is held into the pedal with something', 'I needed a reverb pedal for my guitar.', 'It sounds like a cheap pedal.']"
+ },
+ {
+  "Topic": 17,
+  "Count": 90,
+  "Name": "17_cable_cables_of_the",
+  "Representation": "['cable', 'cables', 'of', 'the', 'and', 'these', 'brand', 'to', 'have', 'name']",
+  "Representative_Docs": "['I often play using headphones and having both the guitar cable and the headphone cables getting tangled all the time was frustrating.', 'Haven\u2019t used long so cannot really speak to durability, but cables are cables as far as I\u2019m concerned.', \"Overall great cable, my only complaint is that it seems to get tangled much easier than other cables I've used.\"]"
+ },
+ {
+  "Topic": 18,
+  "Count": 89,
+  "Name": "18_product_reviews_this_purchase",
+  "Representation": "['product', 'reviews', 'this', 'purchase', 'disappointed', 'not', 'was', 'buy', 'would', 'products']",
+  "Representative_Docs": "['Not sure why there are so many good reviews for this product.', 'Isn\u2019t a good product.', 'I would not buy this product again.']"
+ },
+ {
+  "Topic": 19,
+  "Count": 88,
+  "Name": "19_recording_record_recordings_recorded",
+  "Representation": "['recording', 'record', 'recordings', 'recorded', 'with', 'audio', 'to', 'tried', 'the', 'this']",
+  "Representative_Docs": "['Recording Volume too low.', 'The recording/sound quality is horrible.', 'Not having a recording studio in my home, and using my iPhone to record, produced a recording quality that was not the best.']"
+ },
+ {
+  "Topic": 20,
+  "Count": 82,
+  "Name": "20_box_packaging_was_in",
+  "Representation": "['box', 'packaging', 'was', 'in', 'damaged', 'opened', 'package', 'open', 'came', 'packaged']",
+  "Representative_Docs": "['It is still in the box.', 'It arrived in a damaged box.', 'The box packaging was missing.']"
+ },
+ {
+  "Topic": 21,
+  "Count": 78,
+  "Name": "21_hum_buzzing_white_noise",
+  "Representation": "['hum', 'buzzing', 'white', 'noise', 'buzz', 'sound', 'there', 'when', 'annoying', 'background']",
+  "Representative_Docs": "['Has a buzzing sound all the time', 'A lot of buzzing and noise', 'I got constant hum and white noise.']"
+ },
+ {
+  "Topic": 22,
+  "Count": 72,
+  "Name": "22_voice_singing_sing_hear",
+  "Representation": "['voice', 'singing', 'sing', 'hear', 'your', 'louder', 'music', 'you', 'volume', 'loud']",
+  "Representative_Docs": "[\"You cannot hear your voice from the speaker unless the volume AND echo is all the way up, and even then it's barely loud enough to hear.\", 'The only way you can hear your voice when singing is by sticking your mouth to the microphone, or by using the echo function, which defeats the purpose when you are trying to sing along.', 'The music comes through the speaker much louder than your voice does, so if you want folks to hear the music and not hear you singing, this microphone is for you.']"
+ },
+ {
+  "Topic": 23,
+  "Count": 62,
+  "Name": "23_echo_volume_loud_you",
+  "Representation": "['echo', 'volume', 'loud', 'you', 'the', 'is', 'hear', 'unless', 'it', 'very']",
+  "Representative_Docs": "['Not very loud and has echo', 'I hear an echo.', 'The SOUND has echo.']"
+ },
+ {
+  "Topic": 24,
+  "Count": 62,
+  "Name": "24_volume_microphone_loud_mic",
+  "Representation": "['volume', 'microphone', 'loud', 'mic', 'the', 'on', 'louder', 'is', 'enough', 'low']",
+  "Representative_Docs": "['The volume for the microphone part is not loud enough.', 'The volume of the microphone was so low.', 'The volume on this microphone is not good.']"
+ },
+ {
+  "Topic": 25,
+  "Count": 60,
+  "Name": "25_mouth_your_lips_mic",
+  "Representation": "['mouth', 'your', 'lips', 'mic', 'you', 'to', 'pick', 'touching', 'away', 'voice']",
+  "Representative_Docs": "['You have to hold the mic really close to your mouth to even hear yourself.', '- Once you get your mouth away from mic your voice can\u2019t be heard', 'The biggest problem is that you have to hold it really really close to your mouth (almost touching your lips) for it to pick up your sound.']"
+ },
+ {
+  "Topic": 26,
+  "Count": 58,
+  "Name": "26_amp_guitar_my_when",
+  "Representation": "['amp', 'guitar', 'my', 'when', 'the', 'and', 'to', 'plugged', 'buzz', 'cable']",
+  "Representative_Docs": "['I plugged into guitar and amp but when I turned it on there was no sound at all!', 'Definitely need and amp.', 'Only thing is the amp isn\u2019t as loud.']"
+ },
+ {
+  "Topic": 27,
+  "Count": 55,
+  "Name": "27_arm_clamp_tighten_screws",
+  "Representation": "['arm', 'clamp', 'tighten', 'screws', 'the', 'desk', 'screw', 'metal', 'place', 'mounting']",
+  "Representative_Docs": "[\"I use a cheap desk that I bought from amazon, and it's only two inches thick at the edge, but the arm stand's clamp is too small to clamp on even that thickness.\", \"The only issue I had was that a small piece that was supposed to fit the arm securely into the desk clamp might not have been the right type, or I just didn't understand how it worked.\", 'Problem 1- Cheap plastic knobs are used to tighten the joints of the arm, breaking the plastic off from the screw and having to use pliers to loosen or tighten the arm.']"
+ },
+ {
+  "Topic": 28,
+  "Count": 54,
+  "Name": "28_sound_card_no_any",
+  "Representation": "['sound', 'card', 'no', 'any', 'audio', 'up', 'inputs', 'output', 'usb', 'computer']",
+  "Representative_Docs": "['On the other side, if I run it through the USB adapter sound card it came with, it literally picked up my brother in law farting on the couch in the next room over.', \"I didn't like that the sound card wasn't working, looks good but didn't get to use it\", \"Sound card doesn't work at all.\"]"
+ },
+ {
+  "Topic": 29,
+  "Count": 50,
+  "Name": "29_bass_music_listening_of",
+  "Representation": "['bass', 'music', 'listening', 'of', 'for', 'low', 'the', 'production', 'at', 'frequency']",
+  "Representative_Docs": "['And then the bass is hard to hear.', '- Bass: low end heavy, but it does not have thumping bass.', 'Pedal was too bass heavy and there\u2019s no midrange control just bass and treble, and even with the bass turned all the way down there\u2019s still bass']"
+ },
+ {
+  "Topic": 30,
+  "Count": 45,
+  "Name": "30_stars_star_because_reason",
+  "Representation": "['stars', 'star', 'because', 'reason', 'only', 'five', 'rating', 'gave', 'is', 'instead']",
+  "Representative_Docs": "[\"One star off because it's not very loud.\", 'Reason for 3 stars:', 'The reason I gave these 4 stars instead of five is because of this.']"
+ },
+ {
+  "Topic": 31,
+  "Count": 43,
+  "Name": "31_bluetooth_connect_device_speaker",
+  "Representation": "['bluetooth', 'connect', 'device', 'speaker', 'ready', 'paired', 'successfully', 'turn', 'that', 'cant']",
+  "Representative_Docs": "['The bluetooth its not working', 'Every time you connect to Bluetooth, the thing blares out \"Bluetooth connected.\"', \"Doesn't connect to bluetooth speakers.\"]"
+ },
+ {
+  "Topic": 32,
+  "Count": 42,
+  "Name": "32_zoom_call_meetings_calls",
+  "Representation": "['zoom', 'call', 'meetings', 'calls', 'microphone', 'meeting', 'for', 'this', 'conference', 'mic']",
+  "Representative_Docs": "['We use it for zoom as my laptop mic quit working.', 'No more complaints that my sound in Zoom meetings was poor.', 'Need to find a better mic for Zoom call, this unit is not it !']"
+ },
+ {
+  "Topic": 33,
+  "Count": 42,
+  "Name": "33_keyboard_keys_key_piano",
+  "Representation": "['keyboard', 'keys', 'key', 'piano', 'sound', 'the', 'keyboards', 'play', 'isnt', 'of']",
+  "Representative_Docs": "[\"The sound on this keyboard isn't that great, but other than that, it does the job.\", 'The sound it good but how got shipped one the keys will not work on the keyboard and it easy to learn', 'Bb key was broken, only received keyboard, no sheet music stand, keyboard stand, no seat, no headphones, only keyboard with broken key']"
+ },
+ {
+  "Topic": 34,
+  "Count": 38,
+  "Name": "34_small_smaller_expected_than",
+  "Representation": "['small', 'smaller', 'expected', 'than', 'size', 'its', 'but', 'tiny', 'little', 'nice']",
+  "Representative_Docs": "['It\u2019s smaller than expected but works perfectly.', \"The device is much smaller than I expected, but then that's good.\", \"A little smaller than expected, but that's on me.\"]"
+ },
+ {
+  "Topic": 35,
+  "Count": 36,
+  "Name": "35_bowl_bowls_sound_small",
+  "Representation": "['bowl', 'bowls', 'sound', 'small', 'amazon', 'the', 'sing', 'mallet', 'to', 'because']",
+  "Representative_Docs": "['I bought the first bowl, and it played no sound, and then I ordered replacement, and the paint on the replacement bowl was scratched off and still played no sound.', 'Bowl is too small to.get sound wanted', 'I personally LOVE \u2764\ud83d\udc95 the bowl its beautiful..\ud83d\ude0d\ud83e\udd70 however; the sound is to low for me and the bowl is to small']"
+ },
+ {
+  "Topic": 36,
+  "Count": 34,
+  "Name": "36_damaged_came_scratched_scratches",
+  "Representation": "['damaged', 'came', 'scratched', 'scratches', 'paint', 'arrived', 'bronze', 'it', 'received', 'route']",
+  "Representative_Docs": "['Unfortunately, it came damaged.', 'Just arrived, it\u2019s damaged, paint is chipped item has scratches all over it it was cheap but still didn\u2019t expect it to be this damaged.', \"I didn't like that it came in damaged.\"]"
+ },
+ {
+  "Topic": 37,
+  "Count": 34,
+  "Name": "37_que_el_la_es",
+  "Representation": "['que', 'el', 'la', 'es', 'de', 'se', 'en', 'muy', 'para', 'no']",
+  "Representative_Docs": "['pense que era un mejor producto, pero cuando me llego que trate de usarla con los monitores solo sonaba mono con las orejeras tambien sonaba mono, parece que la tarjeta vino con problemas t\u00e9cnicos , los cuales me han echo perder tiempo porque esa tarjeta l mande a comprar para trabajar y por causa de que la tarjeta no vino buena , eh tenido retrasos en mis proyectos , no la recomiendo', 'El volumen no es muy alto, la calidad del sonido es promedio, pero lo que m\u00e1s molesta es que pregunt\u00e9 si servia para PS4 y lo primero que hice fue probarlo y NO SIRVE!!!!', 'No es fabricado a mano , no se por que nos mienten al vender este producto, diciendo que es echo a mano, se nota debajo del taz\u00f3n la parte punzada por el torno, est\u00e1 parte que deja un punto muy peque\u00f1o en todo el centro de metal, adem\u00e1s la orilla es']"
+ },
+ {
+  "Topic": 38,
+  "Count": 34,
+  "Name": "38_broke_months_broken_use",
+  "Representation": "['broke', 'months', 'broken', 'use', 'month', 'weeks', 'one', 'after', 'less', 'break']",
+  "Representative_Docs": "['It broke less than 3 months later.', 'This broke with less than a month worth of use.', 'Just broke 2 months after having it with light use.']"
+ },
+ {
+  "Topic": 39,
+  "Count": 32,
+  "Name": "39_karaoke_machine_for_volumn",
+  "Representation": "['karaoke', 'machine', 'for', 'volumn', 'fun', 'instead', 'if', 'you', 'use', 'phone']",
+  "Representative_Docs": "['Good microphone for karaoke, but volume didn\u2019t get loud enough for me.', 'I also tried to use it to do karaoke on my phone but the sound had delayed timing with the karaoke app.', 'not sure if good for karaoke ...']"
+ },
+ {
+  "Topic": 40,
+  "Count": 32,
+  "Name": "40_bass_on_my_read",
+  "Representation": "['bass', 'on', 'my', 'read', 'acoustic', 'guitar', 'low', 'guitars', 'does', 'it']",
+  "Representative_Docs": "['Does not work with bass guitars.', 'This product does not work with a Bass Guitar!', \"This does not work on a bass, it doesn't read for E or A strings.\"]"
+ }
+]
