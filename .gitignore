@@ -30,3 +30,6 @@ data/*.npz
 .idea/
 Thumbs.db
 desktop.ini
+
+# Kept locally, deliberately not published (contains interview prep).
+ROADMAP.md
