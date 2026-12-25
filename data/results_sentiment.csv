@@ -1,0 +1,4 @@
+model,n,macro_f1,negative_f1,positive_f1,accuracy
+llm,500,0.9458,0.9111,0.9805,0.968
+distilbert,500,0.9223,0.8696,0.975,0.958
+tfidf,500,0.8773,0.8,0.9546,0.926

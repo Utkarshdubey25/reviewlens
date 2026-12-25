@@ -23,8 +23,13 @@ huggingface_hub
 python-dotenv
 
 # --- stage 3: sentiment models ---
+# torch: install the CUDA build for your GPU, or `pip install torch` gives you a
+# CPU-only wheel and the aspect step becomes an hours-long job. Check the wheel
+# index matches your CUDA version:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu126
 datasets
 transformers[torch]
+accelerate>=1.1.0
 sentencepiece
 
 # --- stage 4: aspect extraction ---
