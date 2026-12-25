@@ -65,7 +65,7 @@ def check_reviews() -> None:
 
 def check_questions() -> None:
     path = require(DATA / "questions.csv",
-                   "write 30 by hand — see ROADMAP stage 2; "
+                   "write 30 by hand — see the README's stage table; "
                    "use python -m src.find_reviews to locate ids")
     df = pd.read_csv(path)
 

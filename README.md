@@ -55,7 +55,8 @@ question ───────────────────────�
 | 9 | Streamlit dashboard | — |
 | 10 | Labelled sets, ablations, planted tests, error analysis | `data/results.csv` |
 
-Full build plan, including the reasoning behind each choice: [`ROADMAP.md`](ROADMAP.md).
+Each stage's design decisions — and, more usefully, the bugs found while building
+it — are documented in the sections below.
 
 ## Results
 

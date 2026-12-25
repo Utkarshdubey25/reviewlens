@@ -22,7 +22,9 @@ app.py                    stage 9  dashboard
 README.md results table   stage 12 filled in
 ```
 
-Then read `ROADMAP.md` §7 for that stage's **Done when** line.
+Then read the stage table in `README.md` for that stage's **Done when** line —
+or `ROADMAP.md` if it is present locally (it is gitignored, so a fresh clone
+will not have it).
 
 Report, compactly:
 

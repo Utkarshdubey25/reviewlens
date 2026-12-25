@@ -5,9 +5,10 @@ hybrid retrieval → a tool-calling agent → **claim verification** → Streaml
 dashboard. Every generated claim is checked against the reviews it cites, contrary
 evidence is surfaced, and the system abstains when the evidence is too thin.
 
-`ROADMAP.md` is the full build plan — dataset, stage-by-stage code, evaluation
-design, deployment and interview prep. **Read the relevant stage there before
-writing code for it.** Work in stage order; do not jump ahead.
+The full build plan lives in `ROADMAP.md`, kept **outside this repo** (gitignored —
+it is planning and interview prep, not project material). If it is not present,
+work from the README's stage table and the module docstrings. Work in stage order;
+do not jump ahead.
 
 ## Commands
 

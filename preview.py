@@ -211,5 +211,5 @@ happens to do well.
 | 10 | Evaluation & deployment | public URL + filled results table |
 """)
 
-    st.warning("the ROADMAP.md in this repo is the full plan for all 10 parts. "
-               "Read the relevant section before starting each one.")
+    st.warning("This preview covers part 1 only. The full dashboard — with the "
+               "agent and per-claim verification — is `app.py`.")

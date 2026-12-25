@@ -6,8 +6,8 @@ argument-hint: "[prepare|explore|sentiment|finetune|llm_label|aspects|problems|r
 Run stage `$ARGUMENTS` and then verify it.
 
 1. **Check the module exists.** If `src/$ARGUMENTS.py` is absent, do not write it
-   from scratch — check `ROADMAP.md` for that stage's design and confirm the plan
-   with the user first.
+   from scratch — check the README's stage table (or `ROADMAP.md` if present
+   locally) for that stage's design and confirm the plan with the user first.
 
 2. **Run it:**
    ```bash
