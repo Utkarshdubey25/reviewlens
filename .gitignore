@@ -18,6 +18,11 @@ __pycache__/
 data/distilbert/
 data/hf_cache/
 data/raw/
+data/*.npy
+# Cached embeddings, 27 MB. Regenerable in ~90 s with `python -m src.retrieval`,
+# so it is kept out of git. Hugging Face Spaces needs it — upload it there
+# separately (see the deployment notes in README.md).
+data/*.npz
 *.tmp
 
 # editors / OS
