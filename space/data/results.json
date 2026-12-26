@@ -84,6 +84,23 @@
    "rate_of_cells": 0.00833
   }
  },
+ "semeval": [
+  {
+   "benchmark": "Restaurants (test)",
+   "pairs": 924,
+   "macro_f1": 0.8935,
+   "accuracy": 0.8485,
+   "neutral": 118
+  },
+  {
+   "benchmark": "Laptops (test)",
+   "pairs": 469,
+   "macro_f1": 0.9454,
+   "accuracy": 0.919,
+   "neutral": 28
+  }
+ ],
+ "semeval_caveat": "The aspect polarity model was trained on SemEval-2014, so these are upper bounds, not a generalisation test. It rules out an integration bug; it says nothing about the aspect taxonomy.",
  "verification": [
   {
    "claim": "The cable stopped working after a short time.",

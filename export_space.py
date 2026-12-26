@@ -142,6 +142,21 @@ def main() -> None:
 
     # The headline metrics, with their provenance, for the stat tiles.
     sentiment = read_csv("results_sentiment.csv")
+    semeval = read_csv("semeval_results.csv")
+    semeval_rows = []
+    if semeval is not None and not semeval.empty:
+        # The benchmark name may arrive as an unnamed index column; itertuples
+        # cannot attribute-access a name like "Unnamed: 0", so rename it first.
+        first = semeval.columns[0]
+        if str(first).startswith("Unnamed") or first == "":
+            semeval = semeval.rename(columns={first: "benchmark"})
+        for r in semeval.itertuples():
+            semeval_rows.append({
+                "benchmark": "Restaurants (test)" if "restaurant" in str(r.benchmark)
+                             else "Laptops (test)",
+                "pairs": int(r.n), "macro_f1": float(r.macro_f1),
+                "accuracy": float(r.accuracy),
+                "neutral": int(r.neutral_predictions)})
     write("results.json", {
         "note": "Every figure here is measured. Sources are named in the README.",
         "sentiment": sentiment.to_dict("records") if sentiment is not None else [],
@@ -156,6 +171,11 @@ def main() -> None:
         "retrieval_caveat": ("Test set is keyword-derived, which favours BM25. "
                              "Treat as provisional."),
         "planted": planted_evidence(),
+        "semeval": semeval_rows,
+        "semeval_caveat": ("The aspect polarity model was trained on SemEval-2014, "
+                           "so these are upper bounds, not a generalisation test. "
+                           "It rules out an integration bug; it says nothing about "
+                           "the aspect taxonomy."),
         "verification": [
             {"claim": "The cable stopped working after a short time.",
              "kind": "grounded", "verdict": "contested", "support": 3, "counter": 3},

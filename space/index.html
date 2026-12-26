@@ -243,6 +243,13 @@
   <div id="planted"></div>
 </section>
 
+<section>
+  <h2>External check: SemEval-2014</h2>
+  <p class="hint">The aspect polarity model scored against the official SemEval-2014
+    Task 4 annotations, read straight from the dataset's XML.</p>
+  <div id="semeval"></div>
+</section>
+
 <footer>
   <p>Built from <a href="https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023">Amazon Reviews 2023</a>
      (Musical Instruments, 2019–2022). This page is static: it shows results the
@@ -597,6 +604,38 @@ function renderRetrieval(rows, caveat) {
   document.getElementById("retrieval-caveat").textContent = caveat;
 }
 
+/* ---------- external benchmark ---------- */
+function renderSemEval(rows, caveat) {
+  const host = document.getElementById("semeval");
+  if (!host) return;
+  host.innerHTML = "";
+  if (!rows || !rows.length) {
+    host.innerHTML = `<p class="meta">Not run. <code>python -m src.semeval_check</code>
+      generates it.</p>`;
+    return;
+  }
+  const t = el("table");
+  t.innerHTML = `<thead><tr><th>benchmark</th><th class="num">pairs</th>
+    <th class="num">macro F1</th><th class="num">accuracy</th>
+    <th class="num">predicted neutral</th></tr></thead><tbody></tbody>`;
+  const tb = t.querySelector("tbody");
+  for (const r of rows) {
+    const tr = el("tr");
+    tr.innerHTML = `<td>${r.benchmark}</td><td class="num">${r.pairs}</td>
+      <td class="num">${r.macro_f1.toFixed(4)}</td>
+      <td class="num">${r.accuracy.toFixed(4)}</td>
+      <td class="num">${r.neutral}</td>`;
+    tb.append(tr);
+  }
+  host.append(t);
+  if (caveat) {
+    const p = el("p");
+    p.className = "caveat";
+    p.textContent = caveat;
+    host.append(p);
+  }
+}
+
 /* ---------- planted detection ---------- */
 function renderPlanted(p) {
   const host = document.getElementById("planted");
@@ -666,6 +705,7 @@ async function boot() {
   renderClaims(data.results.verification);
   renderRetrieval(data.results.retrieval, data.results.retrieval_caveat);
   renderPlanted(data.results.planted);
+  renderSemEval(data.results.semeval, data.results.semeval_caveat);
   renderAll();
 }
 boot();

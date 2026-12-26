@@ -33,3 +33,6 @@ desktop.ini
 
 # Kept locally, deliberately not published (contains interview prep).
 ROADMAP.md
+
+# external benchmark data, downloaded not committed
+data/external/

@@ -167,6 +167,33 @@ corrupted every downstream number.
 
 Precision/recall against hand labels: `—` (needs `data/dev_labels.csv`).
 
+#### External check: SemEval-2014 Task 4
+
+`python -m src.semeval_check` parses the official SemEval XML (the dataset repo
+also ships a loading script; it is not executed — the XML is parsed directly) and
+scores the aspect polarity model on the labelled (sentence, aspect term) pairs.
+
+| Benchmark | pairs | macro F1 (pos/neg) | accuracy | predicted neutral |
+| --- | --- | --- | --- | --- |
+| Restaurants (test) | 924 | 0.8935 | 0.8485 | 118 (12.8%) |
+| Laptops (test) | 469 | 0.9454 | 0.9190 | 28 (6.0%) |
+
+**Read this as a sanity check, not as generalisation.** `deberta-v3-base-absa-v1.1`
+was *trained* on SemEval-2014 restaurant and laptop data, so these are upper bounds
+on a distribution the model has already seen. What it usefully rules out is an
+integration bug: the polarity component behaves on its home benchmark, so the weak
+aspect numbers earlier in this section are a threshold and description problem, not
+a broken model load.
+
+It also says nothing about the **aspect taxonomy**. This project uses five fixed
+aspects; SemEval uses open-ended terms (food, service, ambience). Nothing here
+measures whether the right aspect was matched — that is what the hand labels are
+for, and it remains unmeasured.
+
+The abstention is worth noting on its own: on 12.8% of restaurant pairs whose truth
+is positive or negative, the model answers *neutral*. It declines rather than
+guesses — the same behaviour the verifier is built to produce.
+
 ### Retrieval (36 questions: 30 answerable, 6 unanswerable)
 
 | Configuration | Precision@8 | Recall@8 | zero-hit questions |
@@ -519,6 +546,41 @@ python -m src.setup_llm --model moonshotai/Kimi-K3
 Any OpenAI-compatible provider works — see `.env.example` for Groq, Google AI
 Studio and Ollama. Verify before trusting: a model that silently ignores `tools`
 produces an agent that never searches and confabulates instead.
+
+## Error analysis
+
+Every row is a failure encountered while building this, not a hypothetical. The
+substantive ones are first; build-process mistakes follow, because leaving them out
+would make the project look like it went smoothly.
+
+| # | Failure | Example / evidence | Cause | Fix | Outcome |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Aspect descriptions were polarity-biased | durability came back **87% negative** and covered only 9.5% of reviews | descriptions written with one-sided words ("broke", "fell apart"), so the embedding sat nearest negative sentences | rewrote all five polarity-neutral | **fixed** — durability 21% negative, coverage 9.5% → 23.3% |
+| 2 | `relevant_ids` was a biased sample | precision@8 **0.025**, 21 of 30 questions with zero hits | generator kept only the 6 lowest-rated matches, so the "relevant" set was an arbitrary fraction | mark every matching review relevant | **fixed** — 20–26 zero-hit questions → 1–3 |
+| 3 | `response_format=json_object` suppressed tool calling | agent made **0 tool calls** yet produced a fluent summary about "fraying near the connector" that was **entirely invented** | forcing JSON output collapses everything onto the content channel; the model writes the call as text | removed `response_format` from the tool loop; added a `grounded` flag the dashboard surfaces as an error | **fixed** — tools called; ungrounded answers now visibly flagged |
+| 4 | Claim granularity unreachable by the verifier | every claim returned "not enough evidence" while citing real evidence | prompt asked for *"one specific experience"*, which one review supports — so nothing could reach the 3-support threshold | prompt now asks for ≤4 **recurring** patterns with ≥3 citations | **fixed** |
+| 5 | NLI rejected claims naming an entity the review omits | *"The **cable** stopped working…"* → neutral; *"**It** stopped working…"* → entailment | reviews say "it"; the model needs the subject in the premise | de-specify the claim for entailment only | **fixed** — 0/3 supports → **3/3** |
+| 6 | NLI contradiction does not discriminate | fires on *"I like the colour of the cable"*, misses *"works flawlessly for two years"*; requiring entailment of the negation failed too | model conflates "doesn't support" with "contradicts" | counter-evidence derived from the aspect layer instead | **replaced** — precision still **unmeasured** |
+| 7 | Half the "unanswerable" questions were answerable | "mobile app" 126 reviews, support 220, returns 159, warranty 86 | the list was guessed | replaced with 6 questions verified to have zero keyword matches | **fixed** |
+| 8 | Positive-sounding topic clustered from negative sentences | BERTopic put *"sound quality is good"* (307 sentences) among the negative complaints | sentence-level polarity vs contrastive sentences ("the sound is good **but** the mic broke") | none | **open** — needs sentence-level review |
+| 9 | Topic model discards a third of its input | 2,701 of 7,350 sentences fell into outlier topic −1 (37%) | HDBSCAN on short texts | none attempted | **open** |
+| 10 | Keyword retrieval matches the wrong sense | *"does it work with a mobile app?"* returned *"Using it in my job as a mobile radiographer!"* | BM25 term match on "mobile" | none — it illustrates the test set's own bias | **open, by design** |
+| 11 | Both detected spikes are the same aspect | `sound`, in 2021-05 and 2019-07 | unknown — possibly real, possibly seasonal | planted test proves the detector works; these two remain unverified | **open** |
+| 12 | Star ratings are noisy labels | a 2★ review praising battery life appears in the critical set | ratings are a proxy for sentiment, not sentiment | none possible | **inherent** |
+| 13 | Fine-tuned score is not bit-reproducible | 0.919849 vs 0.920019 on re-run at the same seed; accuracy identical, predictions differ | cuDNN reduction order | documented; quote as ≈0.92 | **documented** |
+| 14 | `pip install torch` silently gave a CPU wheel | `2.16.0+cpu`, so the aspect step would have taken hours instead of minutes | PyPI's default Windows wheel | explicit CUDA index | **fixed** |
+| 15 | Crash reported as success | a fine-tune crashed but the task reported exit 0 | `\| tail` swallowed the exit status | `set -o pipefail` on all pipelines | **fixed** |
+| 16 | Trainer crashed on a missing dependency | `accelerate>=1.1.0` required | absent from `requirements.txt` | added | **fixed** |
+| 17 | Fine-tuned checkpoint was never written | timing could only be measured on base weights | `save_strategy="no"` | `trainer.save_model(...)`; re-ran | **fixed** |
+| 18 | A missing import broke the baseline | `ModuleNotFoundError: sklearn` | I typed an install list by hand instead of using the requirements file | installed | **fixed** — and the reason to always install from the file |
+| 19 | Direct labels collided on the trend chart | delivery/price labels **3.7px** apart, price/durability 7.5px, against ~14px text | five series converge at the right edge | collision avoidance + leader lines | **fixed** — minimum gap 14.0px |
+| 20 | My own collision check was wrong | reported a label at −590px, far above the chart | I hardcoded the axis maximum instead of reading the page's formula | recomputed from the real yMax | **fixed** — would otherwise have "fixed" a non-problem |
+| 21 | Metric scored a class with no examples | SemEval run reported macro F1 **0.5957**, because a `neutral` class with **0 support** entered the report at F1 0.0; the two real classes were ~0.89 and ~0.95 | `classification_report` builds its label set from *true ∪ predicted*, and the model can predict neutral even though the truth is never neutral here | pass the label list explicitly | **fixed** — same family as failure 2: the metric was measuring the report, not the model |
+
+The pattern worth noticing: **seven of the first eleven were found by running the
+thing and reading the output, not by reading the code.** Failures 1, 2, 3 and 5
+each looked like a plausible result — a polarity split, a low score, an answer —
+until the number was checked against what it should have been.
 
 ## Where it fails
 
