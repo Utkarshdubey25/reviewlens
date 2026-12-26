@@ -10,10 +10,10 @@
  {
   "model": "distilbert",
   "n": 500,
-  "macro_f1": 0.9223,
-  "negative_f1": 0.8696,
-  "positive_f1": 0.975,
-  "accuracy": 0.958
+  "macro_f1": 0.919,
+  "negative_f1": 0.8642,
+  "positive_f1": 0.9737,
+  "accuracy": 0.956
  },
  {
   "model": "tfidf",

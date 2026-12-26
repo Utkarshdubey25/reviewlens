@@ -85,6 +85,40 @@ def read_csv(name: str):
     return pd.read_csv(path)
 
 
+def planted_evidence() -> dict:
+    """Detection rate by injected volume, plus the clean-data firing rate.
+
+    The firing rate is computed here rather than hardcoded so it cannot drift
+    away from the detector's actual behaviour.
+    """
+    out: dict = {"by_size": [], "false_alerts": None}
+    path = DATA / "planted_test.csv"
+    if path.exists():
+        df = pd.read_csv(path)
+        varied = df[df.varied_wording] if "varied_wording" in df else df
+        grouped = varied.groupby("injected").detected.agg(["sum", "size"])
+        out["by_size"] = [{"injected": int(i),
+                           "detected": int(row["sum"]),
+                           "trials": int(row["size"]),
+                           "rate": round(float(row["sum"] / row["size"]), 3)}
+                          for i, row in grouped.iterrows()]
+
+    try:
+        from src.problems import monthly_negative, spikes
+        reviews = pd.read_parquet(DATA / "reviews.parquet")
+        aspects = pd.read_parquet(DATA / "aspects.parquet")
+        counts, share = monthly_negative(aspects, reviews)
+        alerts = spikes(counts, share)
+        out["false_alerts"] = {
+            "alerts": len(alerts), "months": int(len(share)),
+            "rate_of_months": round(len(alerts) / len(share), 4),
+            "cells": int(len(share) * share.shape[1]),
+            "rate_of_cells": round(len(alerts) / (len(share) * share.shape[1]), 5)}
+    except Exception as error:                     # noqa: BLE001
+        print(f"  (could not compute false-alert rate: {error})")
+    return out
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     print("exporting from data/ …")
@@ -121,6 +155,7 @@ def main() -> None:
         ],
         "retrieval_caveat": ("Test set is keyword-derived, which favours BM25. "
                              "Treat as provisional."),
+        "planted": planted_evidence(),
         "verification": [
             {"claim": "The cable stopped working after a short time.",
              "kind": "grounded", "verdict": "contested", "support": 3, "counter": 3},

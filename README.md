@@ -84,7 +84,7 @@ compare different questions and flatter whichever model got the easier subset:
 | Model | n | Macro F1 | Negative F1 | Positive F1 | Accuracy | ms / row |
 | --- | --- | --- | --- | --- | --- | --- |
 | TF-IDF + logistic regression | 500 | 0.8773 | 0.8000 | 0.9546 | 0.926 | **0.031** |
-| DistilBERT (fine-tuned) | 500 | 0.9223 | 0.8696 | 0.9750 | 0.958 | 24 |
+| DistilBERT (fine-tuned) | 500 | 0.9190 | 0.8642 | 0.9737 | 0.956 | 22 |
 | DeepSeek V4.1 Flash (LLM) | 500 | **0.9458** | 0.9111 | 0.9805 | 0.968 | 736 |
 
 Reading it:
@@ -93,20 +93,42 @@ Reading it:
   is on the **negative class** (0.911 vs 0.800) — the class a product team acts on.
 - It buys that with **~24,000× the latency** of TF-IDF. Across 20,000 reviews:
   0.6 seconds versus 4 hours.
-- **DistilBERT is the useful result.** Fine-tuning a 66M-parameter encoder for
-  ~4 minutes on a laptop GPU recovers **two-thirds of the LLM's macro-F1 gain**
-  (0.8773 → 0.9223, against the LLM's 0.9458) at **31× the LLM's speed**. It is
+- **DistilBERT is the useful result.** Fine-tuning a 66M-parameter encoder in
+  3.5 minutes on a laptop GPU recovers **~60% of the LLM's macro-F1 gain**
+  (0.8773 → 0.9190, against the LLM's 0.9458) at **34× the LLM's speed**. It is
   the right default for high-volume classification; the LLM earns its cost only
-  where its extra 2.4 points matter.
+  where its extra 2.7 points matter.
 - Reporting accuracy alone would have hidden all of this: 0.921 looks strong until
   you notice that predicting "positive" every time already scores 0.803.
 
 DistilBERT timing is batched inference (500 rows in one forward pass,
-`max_length=192`) on an RTX 3050 Laptop. It was measured with the *base* weights —
-inference cost is a property of the architecture, not the trained weights — because
-the first training run used `save_strategy="no"` and did not save its checkpoint.
+`max_length=192`) on an RTX 3050 Laptop, using the saved checkpoint in
+`data/distilbert/`.
 
 TF-IDF timing is `predict` only, excluding the 0.69 s one-off fit.
+
+#### The fine-tuned score is not exactly reproducible
+
+Re-training from the same seed does not reproduce the same predictions. Two runs:
+
+| | run 1 | run 2 |
+| --- | --- | --- |
+| macro F1, full test split | 0.919849 | 0.920019 |
+| accuracy | 0.950568 | 0.950568 |
+| predictions | — | **differ on some rows** |
+
+Accuracy was identical, macro F1 moved by 0.00017, and individual predictions
+changed. This is GPU nondeterminism — `seed=42` fixes the data order and the
+initialisation, but cuDNN reductions are not bit-reproducible, so float
+accumulation order varies between runs. Setting
+`torch.use_deterministic_algorithms(True)` would trade speed for exactness.
+
+The practical reading: **quote this score as ≈0.92, not to four decimals.** The
+numbers in the tables above come from the checkpoint that `src/finetune.py` writes
+to `data/distilbert/` — which is gitignored (267 MB, regenerable in 3.5 minutes),
+so a fresh clone rebuilds it rather than downloading it. Re-running *evaluation*
+against that fixed checkpoint reproduces the numbers exactly; it is the training
+that varies, not the measurement.
 
 ### Aspects
 
@@ -276,11 +298,37 @@ including ones the aspect list did not anticipate: tuner accuracy (470),
 microphone connectivity (287), volume/loudness (243), returns and refunds (219),
 headphone impedance (160), mic stand arms (138).
 
-| Test | Result |
-| --- | --- |
-| Planted burst, 25 reviews, varied wording | detected: — (run `src.planted_test`) |
-| Minimum detectable burst size | — |
-| False alerts on unchanged data | — per month |
+#### Does it find a problem we planted?
+
+`src/planted_test.py` injects synthetic complaints into a copy of the data across
+three months and four burst sizes, then asks whether the detector fires. Each burst
+uses **varied wording** — the realistic case, since real complaints are not
+identically phrased.
+
+| Injected reviews | detected | rate |
+| --- | --- | --- |
+| 10 | 1 / 6 | 17% |
+| 25 | 4 / 6 | 67% |
+| 50 | 5 / 6 | 83% |
+| 100 | 6 / 6 | **100%** |
+
+**False alerts on unchanged data:** 2 alerts across 48 months (**4.2%** of months,
+0.83% of the 240 month-aspect cells).
+
+Reading these two together is the point. A detector that fires on everything has a
+perfect detection rate and is worthless, so the sensitivity number means nothing
+without the firing rate beside it. The minimum burst for reliable detection
+(≥5 of 6) is **~50 reviews**; at 25 it is a coin toss, and at 10 it mostly misses.
+
+**What this does not show.** It proves the detector works under *known* conditions.
+It does not measure recall on real problems, because real problems are not labelled
+— and the two clean-data alerts are the same two events listed as spikes above,
+so I cannot say whether they are real findings or false alarms. That distinction
+needs ground truth, so the honest number here is a **firing rate, not a precision**.
+
+*(An identical-wording variant also ran, for contrast, but its table was lost to
+log truncation; only the varied-wording run is reported. Re-run
+`python -m src.planted_test` to regenerate both.)*
 
 ### Verification
 

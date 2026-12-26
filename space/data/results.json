@@ -12,10 +12,10 @@
   {
    "model": "distilbert",
    "n": 500,
-   "macro_f1": 0.9223,
-   "negative_f1": 0.8696,
-   "positive_f1": 0.975,
-   "accuracy": 0.958
+   "macro_f1": 0.919,
+   "negative_f1": 0.8642,
+   "positive_f1": 0.9737,
+   "accuracy": 0.956
   },
   {
    "model": "tfidf",
@@ -49,6 +49,41 @@
   }
  ],
  "retrieval_caveat": "Test set is keyword-derived, which favours BM25. Treat as provisional.",
+ "planted": {
+  "by_size": [
+   {
+    "injected": 10,
+    "detected": 1,
+    "trials": 6,
+    "rate": 0.167
+   },
+   {
+    "injected": 25,
+    "detected": 4,
+    "trials": 6,
+    "rate": 0.667
+   },
+   {
+    "injected": 50,
+    "detected": 5,
+    "trials": 6,
+    "rate": 0.833
+   },
+   {
+    "injected": 100,
+    "detected": 6,
+    "trials": 6,
+    "rate": 1.0
+   }
+  ],
+  "false_alerts": {
+   "alerts": 2,
+   "months": 48,
+   "rate_of_months": 0.0417,
+   "cells": 240,
+   "rate_of_cells": 0.00833
+  }
+ },
  "verification": [
   {
    "claim": "The cable stopped working after a short time.",

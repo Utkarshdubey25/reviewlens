@@ -234,6 +234,15 @@
   <p class="caveat" id="retrieval-caveat"></p>
 </section>
 
+<section>
+  <h2>Does it find a problem we planted?</h2>
+  <p class="hint">Synthetic complaints injected into a copy of the data at four burst
+    sizes, each with varied wording — the realistic case, since real complaints are
+    not identically phrased. Sensitivity and firing rate have to be read together:
+    a detector that flags everything scores 100% detection and is worthless.</p>
+  <div id="planted"></div>
+</section>
+
 <footer>
   <p>Built from <a href="https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023">Amazon Reviews 2023</a>
      (Musical Instruments, 2019–2022). This page is static: it shows results the
@@ -588,6 +597,44 @@ function renderRetrieval(rows, caveat) {
   document.getElementById("retrieval-caveat").textContent = caveat;
 }
 
+/* ---------- planted detection ---------- */
+function renderPlanted(p) {
+  const host = document.getElementById("planted");
+  host.innerHTML = "";
+  if (!p || !p.by_size || !p.by_size.length) {
+    host.innerHTML = `<p class="meta">Not measured. Run
+      <code>python -m src.planted_test</code> to generate it.</p>`;
+    return;
+  }
+  const t = el("table");
+  t.innerHTML = `<thead><tr><th>injected reviews</th><th class="num">detected</th>
+    <th class="num">rate</th></tr></thead><tbody></tbody>`;
+  const tb = t.querySelector("tbody");
+  const best = Math.max(...p.by_size.map(r => r.rate));
+  for (const r of p.by_size) {
+    const tr = el("tr");
+    tr.innerHTML = `<td>${r.injected}${r.rate === best ? " ← most reliable" : ""}</td>
+      <td class="num">${r.detected} / ${r.trials}</td>
+      <td class="num">${(r.rate * 100).toFixed(0)}%</td>`;
+    tb.append(tr);
+  }
+  host.append(t);
+
+  if (p.false_alerts) {
+    const fa = p.false_alerts;
+    const note = el("p");
+    note.className = "caveat";
+    note.innerHTML = `On <strong>unchanged</strong> data the detector fired
+      ${fa.alerts} times across ${fa.months} months —
+      <strong>${(fa.rate_of_months * 100).toFixed(1)}%</strong> of months
+      (${(fa.rate_of_cells * 100).toFixed(2)}% of the ${fa.cells} month-aspect
+      cells). Those are the same two events listed as spikes above, and whether
+      they are real findings or false alarms needs ground truth — so this is a
+      <strong>firing rate, not a precision</strong>.`;
+    host.append(note);
+  }
+}
+
 /* ---------- boot ---------- */
 const data = {};
 function renderAll() {
@@ -618,6 +665,7 @@ async function boot() {
   renderProblemsTable();
   renderClaims(data.results.verification);
   renderRetrieval(data.results.retrieval, data.results.retrieval_caveat);
+  renderPlanted(data.results.planted);
   renderAll();
 }
 boot();

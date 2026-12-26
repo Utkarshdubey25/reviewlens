@@ -7,6 +7,13 @@ Writes data/preds_distilbert.parquet. Uses the GPU when one is available.
 Fine-tuning a 66M-parameter encoder is a different decision from fine-tuning a
 7B LLM: it is cheap, it finishes in minutes, it runs on a laptop GPU, and every
 design choice is explainable. That distinction is worth stating in an interview.
+
+NOT BIT-REPRODUCIBLE. Two runs at seed 42 gave macro F1 0.919849 and 0.920019 —
+identical accuracy, but different predictions on some rows, because cuDNN
+reductions are not deterministic in float accumulation order. Report the score as
+~0.92, not to four decimals. Add
+`torch.use_deterministic_algorithms(True)` if you need exactness and can accept
+the slowdown.
 """
 
 from __future__ import annotations
